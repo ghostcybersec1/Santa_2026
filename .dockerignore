@@ -1,0 +1,16 @@
+**
+!requirements/
+!requirements/*.lock
+!src/
+!src/**
+!tools/
+!tools/*.py
+!examples/
+!examples/*.json
+!.streamlit/
+!.streamlit/config.toml
+!artifacts/
+!artifacts/summary.json
+!artifacts/README.md
+**/__pycache__/
+**/*.pyc

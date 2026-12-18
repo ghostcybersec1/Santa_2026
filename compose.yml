@@ -1,0 +1,64 @@
+name: santa-2026
+services:
+  api:
+    image: santa-elf:local
+    build:
+      context: .
+      target: service
+    ports:
+      - "127.0.0.1:${API_PORT:-8000}:8000"
+    volumes:
+      - ./artifacts:/app/artifacts:ro
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/health', timeout=3)"]
+      interval: 5s
+      timeout: 4s
+      retries: 12
+  dashboard:
+    image: santa-elf:local
+    command: ["streamlit", "run", "src/dashboard/app.py", "--server.address=0.0.0.0", "--server.port=8501"]
+    environment:
+      SANTA_API_URL: http://api:8000
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${DASHBOARD_PORT:-8501}:8501"
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8501/_stcore/health', timeout=3)"]
+      interval: 5s
+      timeout: 4s
+      retries: 12
+  training:
+    profiles: ["batch"]
+    image: santa-elf:training
+    build:
+      context: .
+      target: training
+    user: "${LOCAL_UID:-1000}:${LOCAL_GID:-1000}"
+    environment:
+      HOME: /tmp
+      MLFLOW_DISABLE_AGENT_HINT: "1"
+    volumes:
+      - ./data/raw:/app/data/raw:ro
+      - ./data/processed:/app/data/processed
+      - ./artifacts:/app/artifacts
+      - ./reports:/app/reports
+      - ./outputs:/app/outputs
+      - ./mlruns:/app/mlruns
+  tracking:
+    profiles: ["tracking"]
+    image: santa-elf:training
+    build:
+      context: .
+      target: training
+    user: "${LOCAL_UID:-1000}:${LOCAL_GID:-1000}"
+    environment:
+      HOME: /tmp
+      MLFLOW_DISABLE_AGENT_HINT: "1"
+    volumes:
+      - ./mlruns:/app/mlruns
+      - ./mlruns:${PWD}/mlruns
+    command: ["mlflow", "server", "--host", "0.0.0.0", "--port", "5056", "--workers", "1", "--backend-store-uri", "sqlite:////app/mlruns/santa.db", "--no-serve-artifacts"]
+    ports:
+      - "127.0.0.1:${MLFLOW_PORT:-5056}:5056"

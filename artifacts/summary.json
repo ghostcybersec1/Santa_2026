@@ -1,0 +1,212 @@
+{
+  "schema": 1,
+  "title": "Santa 2026",
+  "scored_totals": {
+    "official_sample": 1490379,
+    "baseline": 1463413,
+    "fixed": 191102,
+    "learned": 190692,
+    "union": 190143,
+    "refined": 170564,
+    "polished": 166326,
+    "restart": 166046,
+    "previous": 165879,
+    "portfolio": 163978,
+    "final": 163847
+  },
+  "verified_rows": 1000,
+  "longest": 348,
+  "median": 162.0,
+  "sha256": "b5c4bb3add34d2c212582c4c476f2cdd0c2ccb054e1ac6adcaf454ec3728bd70",
+  "model_sha256": "76dc2b695de4a8757f03b4504c54ce62a29b0bcef15372ac441fd64112f8de97",
+  "improved_rows": 503,
+  "best_gain": 39,
+  "large_targets": {
+    "puzzles": 330,
+    "steps": 69963
+  },
+  "learned_wins": 263,
+  "learned_losses": 130,
+  "histogram": [
+    {
+      "start": 0,
+      "end": 24,
+      "count": 28
+    },
+    {
+      "start": 25,
+      "end": 49,
+      "count": 96
+    },
+    {
+      "start": 50,
+      "end": 74,
+      "count": 13
+    },
+    {
+      "start": 75,
+      "end": 99,
+      "count": 38
+    },
+    {
+      "start": 100,
+      "end": 124,
+      "count": 101
+    },
+    {
+      "start": 125,
+      "end": 149,
+      "count": 161
+    },
+    {
+      "start": 150,
+      "end": 174,
+      "count": 129
+    },
+    {
+      "start": 175,
+      "end": 199,
+      "count": 126
+    },
+    {
+      "start": 200,
+      "end": 224,
+      "count": 88
+    },
+    {
+      "start": 225,
+      "end": 249,
+      "count": 67
+    },
+    {
+      "start": 250,
+      "end": 274,
+      "count": 73
+    },
+    {
+      "start": 275,
+      "end": 299,
+      "count": 36
+    },
+    {
+      "start": 300,
+      "end": 324,
+      "count": 27
+    },
+    {
+      "start": 325,
+      "end": 349,
+      "count": 17
+    },
+    {
+      "start": 350,
+      "end": 374,
+      "count": 0
+    }
+  ],
+  "study": {
+    "seed": 20261218,
+    "trials_per_family": 12,
+    "development": 160,
+    "holdout": 40,
+    "selected": "extra_trees",
+    "results": [
+      {
+        "family": "fixed",
+        "cv_steps": 31533,
+        "params": {},
+        "cv_seconds": 0.0,
+        "holdout_steps": 7516,
+        "chosen": false
+      },
+      {
+        "family": "extra_trees",
+        "cv_steps": 31417,
+        "params": {
+          "n_estimators": 320,
+          "min_samples_leaf": 1,
+          "max_features": 0.7
+        },
+        "cv_seconds": 1.075,
+        "holdout_steps": 7496,
+        "chosen": true
+      },
+      {
+        "family": "pair_trees",
+        "cv_steps": 31421,
+        "params": {
+          "n_estimators": 128,
+          "min_samples_leaf": 1,
+          "max_features": 0.44999999999999996
+        },
+        "cv_seconds": 0.825,
+        "holdout_steps": 7518,
+        "chosen": false
+      },
+      {
+        "family": "xgb_classifier",
+        "cv_steps": 31441,
+        "params": {
+          "n_estimators": 150,
+          "max_depth": 3,
+          "learning_rate": 0.1827179550162785,
+          "colsample_bytree": 0.9138266843520111,
+          "reg_lambda": 6.795514541542714,
+          "min_child_weight": 2,
+          "tolerance": 4
+        },
+        "cv_seconds": 0.281,
+        "holdout_steps": 7509,
+        "chosen": false
+      },
+      {
+        "family": "lgb_classifier",
+        "cv_steps": 31456,
+        "params": {
+          "n_estimators": 90,
+          "max_depth": 7,
+          "learning_rate": 0.05006229053236489,
+          "colsample_bytree": 0.9175551010624264,
+          "reg_lambda": 0.2582574532483595,
+          "num_leaves": 18,
+          "min_child_samples": 35,
+          "tolerance": 3
+        },
+        "cv_seconds": 0.202,
+        "holdout_steps": 7507,
+        "chosen": false
+      },
+      {
+        "family": "xgb_cost",
+        "cv_steps": 31446,
+        "params": {
+          "n_estimators": 110,
+          "max_depth": 7,
+          "learning_rate": 0.04126988684037622,
+          "colsample_bytree": 0.78304890485105,
+          "reg_lambda": 5.74467679864239,
+          "min_child_weight": 2
+        },
+        "cv_seconds": 0.918,
+        "holdout_steps": 7504,
+        "chosen": false
+      },
+      {
+        "family": "lgb_cost",
+        "cv_steps": 31436,
+        "params": {
+          "n_estimators": 90,
+          "max_depth": 5,
+          "learning_rate": 0.11708953761790801,
+          "colsample_bytree": 0.6111253252868963,
+          "reg_lambda": 2.755836770933348,
+          "num_leaves": 13,
+          "min_child_samples": 27
+        },
+        "cv_seconds": 0.137,
+        "holdout_steps": 7500,
+        "chosen": false
+      }
+    ]
+  }
+}

@@ -1,0 +1,29 @@
+name: Offline tests and service image
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      MLFLOW_DISABLE_TELEMETRY: "true"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: requirements/full.lock
+      - run: python -m pip install -r requirements/full.lock
+      - run: python -m pip check
+      - run: python -m pytest -q
+      - run: docker compose --profile batch --profile tracking config --quiet
+      - run: docker compose up --build --wait api dashboard
+      - run: python tools/smoke.py
+      - if: always()
+        run: docker compose down

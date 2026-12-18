@@ -1,0 +1,5 @@
+{
+  "starting_values": [2, 3, 5, 7],
+  "targets": [16, 31, 125, 625, 2026],
+  "value_limit": 10000
+}

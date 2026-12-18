@@ -1,0 +1,2 @@
+# Preserve each developer's executed notebooks locally while storing source in Git.
+notebooks/*.ipynb filter=notebook-source
